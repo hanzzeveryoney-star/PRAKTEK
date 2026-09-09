@@ -310,8 +310,25 @@ nav a:hover::after {
     color: #ffffff;
     font-size: 24px;
     font-weight: 500;
+    opacity: 0;
 }
 
+.kotak.showw .gabung {
+    animation: animasi 1.5s ease;
+    animation-fill-mode: forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes animasi {
+    from {
+        opacity: 0;
+        transform:translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform:translateY(5px);
+    }
+}
 .kotak {
     background-color: #3882F6;
     width: 900px;
@@ -321,7 +338,15 @@ nav a:hover::after {
     align-items: center;
     margin: auto;
     justify-content: space-between;
+    opacity: 0;
+    transform:translateY(20px);
+    transition: opacity 2s, transform 2s ease;
+}
 
+.kotak.showw {
+    opacity: 1;
+    transform: translateY(0px);
+    animation-duration: 1s;
 }
 
 .mabar {
@@ -330,6 +355,24 @@ nav a:hover::after {
     font-size: 18px;
     font-weight: 200;
     transform: translateY(-20px);
+    opacity: 0;
+}
+
+.kotak.showw .mabar {
+    animation: animasiii 1.5s ease;
+    animation-delay: 2.5s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes animasiii {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-15px);
+    }
 }
 
 .dua {
@@ -349,8 +392,23 @@ nav a:hover::after {
     padding: 3px 28px;
     order: 2;
     margin-right: 60px;
+    opacity: 0;
 }
 
+.kotak.showw .sign {
+    animation: anima 1s ease;
+    animation-delay: 4s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes anima {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
 
 .footer {
     display: flex;
