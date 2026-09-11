@@ -72,11 +72,11 @@ async function startTyping() {
 
     for (let i = 0; i < texts.length; i++) {
 
-        await typeText(texts[i], textContents[i], 30);
+        await typeText(texts[i], textContents[i], 20);
 
     }
 
-    await typeText(author, authorText, 30);
+    await typeText(author, authorText, 20);
 
 }
 

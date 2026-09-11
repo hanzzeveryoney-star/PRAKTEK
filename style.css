@@ -17,15 +17,33 @@ header {
     flex-direction: column;
 }
 
-
-
 .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-direction: row;
     margin: 0;
-    width: 94%;
+    background-color: #3882F6;
+    width: 700px;
+    border-radius: 16px;
+    opacity: 0;
+    padding: 1px 80px;
+    align-self: center;
+    gap: 140px;
+    box-shadow: 0 8px 15px #517bc4;
+    animation: shit 2s ease;
+    animation-fill-mode: forwards;
+}
+
+@keyframes shit {
+    from {
+        opacity : 0;
+        transform: translateY(-20px)
+    }
+    to {
+        opacity : 1;
+        transform: translateY(0)
+    }
 }
 
 nav {
@@ -35,21 +53,22 @@ nav {
 
 .logo {
     width: 50px;
-    margin-left: 230px;
-    transition: transform 0.3s ease;
-    transform: translateY(20px);
+    transform: scale(0.9);
+    transition: filter 0.3s ease;
 }
 
 .logo:hover {
-    transform: translateY(15px) scale(1.1) rotate(10deg);
+    filter: drop-shadow(0 0 4px rgba(39, 78, 124, 0.6));
+    transition: filter 0.3s ease;
 }
 
 .link1,
 .link2,
 .link3 {
-    color: #d5cdcd;
+    color: #1F2937;
     font-weight: 480;
     font-family: "Roboto";
+    letter-spacing: 6px;
 }
 
 nav a {
@@ -158,14 +177,13 @@ nav a:hover::after {
     }
 }
 
-
 .discord-img {
     border: 5px solid #f5f2f2;
     width: 450px;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 12px;
-    animation: muncullll 1.5s ease-in-out;
+    animation: muncullll 3s cubic-bezier(0.16, 1, 0.36, 1);
     transition: transform 0.3s ease;
 }
 
@@ -203,6 +221,7 @@ nav a:hover::after {
 .hero-image {
     animation: floating 3s ease-in-out infinite;
 }
+
 .information {
     display: flex;
     align-items: center;
@@ -242,7 +261,8 @@ nav a:hover::after {
     text-align: center;
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 2.5s ease, transform 2.5s ease;
+    transition: opacity 6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .info-card.show {
@@ -255,13 +275,37 @@ nav a:hover::after {
     height: 180px;
     object-fit: cover;
     border-radius: 18px;
-    border: 4px solid #3882F6;
+    box-shadow: 0 8px 15px #4276cf;
+    transition: transform 0.3s cubic-bezier(0.22, 1.1, 0.36, 1), box-shadow 1s ease;
+}
+
+.info-img:hover {
+    transform: translateY(-10px);
+    scale: 1.01;
+    box-shadow: 0 8px 15px #a8c2f3;
+    transition: transform 0.3s cubic-bezier(0.22, 1.1, 0.36, 1), box-shadow 1s ease;
 }
 
 .info-card p {
     font-family: "Roboto";
     color: #1F2937;
     font-size: 16px;
+}
+
+.info-card:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.info-card:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.info-card:nth-child(3) {
+    transition-delay: 0.6s;
+}
+
+.info-card:nth-child(4) {
+    transition-delay: 0.9s;
 }
 
 .motivasi {
@@ -314,9 +358,9 @@ nav a:hover::after {
 }
 
 .kotak.showw .gabung {
-    animation: animasi 1.5s ease;
+    animation: animasi 1s cubic-bezier(0.16, 1, 0.3, 1);
     animation-fill-mode: forwards;
-    animation-delay: 2.5s;
+    animation-delay: 1s;
 }
 
 @keyframes animasi {
@@ -340,7 +384,8 @@ nav a:hover::after {
     justify-content: space-between;
     opacity: 0;
     transform:translateY(20px);
-    transition: opacity 2s, transform 2s ease;
+    transition: 1.2s ease-out, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
 }
 
 .kotak.showw {
@@ -359,8 +404,8 @@ nav a:hover::after {
 }
 
 .kotak.showw .mabar {
-    animation: animasiii 1.5s ease;
-    animation-delay: 2.5s;
+    animation: animasiii 1s cubic-bezier(0.16, 1, 0.3, 1);
+    animation-delay: 1s;
     animation-fill-mode: forwards;
 }
 
@@ -397,7 +442,7 @@ nav a:hover::after {
 
 .kotak.showw .sign {
     animation: anima 1s ease;
-    animation-delay: 4s;
+    animation-delay: 1.2s;
     animation-fill-mode: forwards;
 }
 
