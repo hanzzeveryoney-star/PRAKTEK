@@ -1,7 +1,4 @@
 const card = document.querySelectorAll('.info-card');
-
-console.log(card);
-
 const observer = new IntersectionObserver((entries) => {
 
     entries.forEach((entry) => {
@@ -90,3 +87,84 @@ const kotakkObserver = new IntersectionObserver ((entries) => {
     });
 });
 kotakkObserver.observe(kotakk)
+
+const scroll = document.querySelectorAll('nav a')
+scroll.forEach((element) => {
+        element.addEventListener("click", (event) => {
+        event.preventDefault()
+        const target = event.currentTarget.getAttribute("href")
+        const targetElement = document.querySelector(target)
+        const targetPosition = targetElement.getBoundingClientRect().top
+const currentPosition = window.scrollY
+
+if (target === "#hero") {
+    smoothScroll(0)
+    return
+}
+
+const finalPosition = Math.max(0, targetPosition + currentPosition - navHeight)
+smoothScroll(finalPosition)
+   });
+});
+
+const nav = document.querySelector('.navbar');
+const navHeight = nav.offsetHeight
+
+function smoothScroll(targetY) {
+    const startY = window.scrollY
+    const duration = 600
+    const startTime = performance.now()
+    function animation(currentTime) {
+        const elapsed = currentTime - startTime
+        let progress = elapsed / duration
+        progress = Math.min(progress, 1)
+        const easedProgress = easeOutQuart(progress)
+        const currentY = startY + (targetY - startY) * easedProgress
+        window.scrollTo({ top : currentY})
+        if (progress < 1) {
+            requestAnimationFrame(animation)
+        }
+    }
+    requestAnimationFrame(animation)
+}
+
+function easeOutQuart(t) {
+    return 1 - Math.pow(1 - t, 4)
+}
+
+const sections = document.querySelectorAll(".hero, .information, .motivasi, .action");
+
+function updateActiveNav() {
+    let closestSection = null;
+    let closestDistance = Infinity;
+
+    sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+
+        const sectionCenter = rect.top + rect.height / 2;
+        const screenCenter = window.innerHeight / 2;
+
+        const distance = Math.abs(sectionCenter - screenCenter);
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestSection = section;
+        }
+    });
+
+    const links = document.querySelectorAll("nav a");
+
+    links.forEach((link) => {
+        link.classList.remove("active");
+    });
+
+    const activeLink = document.querySelector(
+        `nav a[href="#${closestSection.id}"]`
+    );
+
+    activeLink.classList.add("active");
+}
+
+window.addEventListener("scroll", updateActiveNav);
+
+updateActiveNav();

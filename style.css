@@ -1,4 +1,10 @@
 @font-face {
+    font-family: "Abhaya Libre";
+    src: url("fonts/OldStandardTT-Italic.ttf");
+}
+
+
+@font-face {
     font-family: "Roboto";
     src: url("fonts/Roboto-VariableFont_wdth,wght.ttf");
 }
@@ -23,16 +29,20 @@ header {
     justify-content: space-between;
     flex-direction: row;
     margin: 0;
-    background-color: #3882F6;
-    width: 700px;
-    border-radius: 16px;
+    background-color: rgba(14, 13, 13, 0.3);
+    width: 1000px;
+    height: 50px;
+    border-radius: 18px;
     opacity: 0;
     padding: 1px 80px;
     align-self: center;
     gap: 140px;
-    box-shadow: 0 8px 15px #517bc4;
-    animation: shit 2s ease;
+    animation: shit 1.5s cubic-bezier(0.22, 1, 0.36, 1);
     animation-fill-mode: forwards;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    border: 1px solid #a1a3a5;
 }
 
 @keyframes shit {
@@ -42,7 +52,7 @@ header {
     }
     to {
         opacity : 1;
-        transform: translateY(0)
+        transform: translateY(10px)
     }
 }
 
@@ -52,40 +62,62 @@ nav {
 }
 
 .logo {
-    width: 50px;
-    transform: scale(0.9);
-    transition: filter 0.3s ease;
+    width: 35px;
+    position: relative;
 }
 
-.logo:hover {
-    filter: drop-shadow(0 0 4px rgba(39, 78, 124, 0.6));
-    transition: filter 0.3s ease;
+.server-brand {
+    display: flex;
+    align-items: center;
+    gap : 30px;
 }
 
+.server-brand h1 {
+    font-size: 17px;
+    font-family: "Abhaya Libre";
+    color: #E5E7EB;
+    cursor: default;
+}
 .link1,
 .link2,
-.link3 {
-    color: #1F2937;
+.link3,
+.link4 {
+    color: #fcfdfd;
     font-weight: 480;
     font-family: "Roboto";
-    letter-spacing: 6px;
 }
 
 nav a {
     position: relative;
+    z-index: 1;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 nav a::after {
     content: "";
-    display: block;
-    width: 0;
-    height: 1px;
-    background-color: #ffffff;
-    transition: width 0.3s;
+    background-color: rgba(255, 252, 252, 0.678);
+    border-radius: 18px;
+
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: -10px;
+    right: -10px;
+
+    transform-origin: center;
+    transform: scaleX(0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+    z-index: -1;
 }
 
 nav a:hover::after {
-    width: 100%;
+    transform: scaleX(1);
+}
+
+nav a.active::after {
+    transform: scaleX(1);
 }
 
 .hero {
@@ -159,6 +191,7 @@ nav a:hover::after {
     animation: munculll 1s ease 1.2s forwards;
     opacity: 0;
     transition: transform 0.2s ease;
+    cursor: pointer;
 }
 
 .tombol:hover {
@@ -312,7 +345,7 @@ nav a:hover::after {
     display: flex;
     align-items: center;
     background-color: #E5E7EB;
-    height: 400px;
+    height: 500px;
     flex-direction: column;
     justify-content: space-between;
 }
@@ -323,8 +356,9 @@ nav a:hover::after {
     font-size: 36px;
     font-weight: 300;
     font-family: "Roboto";
-    margin: 100px auto;
+    margin: auto;
     padding-left: 100px;
+
 
 }
 
@@ -345,7 +379,7 @@ nav a:hover::after {
     display: flex;
     align-items: center;
     background-color: #ffffff;
-    height: 300px;
+    height: 400px;
     flex-direction: column;
 }
 
@@ -428,16 +462,62 @@ nav a:hover::after {
 
 .sign {
     display: inline-block;
+    position: relative;
+    overflow: hidden;
+
     font-family: "Roboto";
-    color: #ffffff;
     font-size: 18px;
+    color: #ffffff;
     background-color: #3882F6;
+
     border: 2px solid #ffffff;
     border-radius: 8px;
     padding: 3px 28px;
+
     order: 2;
     margin-right: 60px;
     opacity: 0;
+
+    cursor: pointer;
+}
+
+.sign::before {
+    content: "Masuk";
+    position: absolute;
+
+    left: 28px;
+    top: 3px;
+
+    color: #3882F6;
+    z-index: 2;
+
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sign::after {
+    content: "";
+    position: absolute;
+
+    inset: 0;
+
+    background-color: #ffffff;
+    border-radius: 6px;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    z-index: 1;
+
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sign:hover::after {
+    transform: scaleX(1);
+}
+
+.sign:hover::before {
+    clip-path: inset(0 0 0 0);
 }
 
 .kotak.showw .sign {
